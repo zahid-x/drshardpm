@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Categories carried over from the earlier site. Dr. Shar to confirm her full scope and procedures.
+const blocks = [
+  {
+    id: 'foot', img: '/img/hero-shadow.jpg', pos: '72% 50%', eyebrow: 'Foot & heel', title: 'Pain that gets in the way of your day.',
+    text: 'Most foot problems start small and build over time. A careful exam and a clear explanation usually point to a simple plan.',
+    items: ['Heel and arch pain', 'Bunions and hammertoes', 'Arthritis', 'Nerve and skin concerns'],
+  },
+  {
+    id: 'ankle', img: '/img/xray.jpg', pos: '50% 50%', eyebrow: 'Ankle', title: 'Getting you moving again.',
+    text: 'From a sprain that won’t settle to an injury on the field, the goal is a safe, steady return to the things you like doing.',
+    items: ['Ankle sprains and instability', 'Sports injuries', 'Walking and running analysis'],
+  },
+  {
+    id: 'surgery', img: '/img/exam.jpg', pos: '50% 50%', eyebrow: 'Surgery', title: 'When surgery is the right answer.',
+    text: 'Dr. Shar is a foot and ankle surgeon, so you won’t be handed off. The doctor who examines you is the one who operates and follows your recovery.',
+    items: ['Reconstructive rearfoot and ankle surgery', 'Bunion and toe correction', '[Other procedures to confirm]'],
+  },
+  {
+    id: 'prevention', img: '/img/beach.jpg', pos: '50% 55%', eyebrow: 'Prevention', title: 'Staying ahead of problems.',
+    text: 'A yearly look at how you walk, your strength, balance and shoes, with a written plan and custom orthotics made for how you move.',
+    items: ['Mobility Exam', 'Custom orthotics', 'Footwear advice'],
+  },
+];
+---
+<Base title="Care" description="Foot and ankle care with Dr. Sharaara Rahman: heel and arch pain, bunions, ankle sprains, sports injuries, arthritis, and foot and ankle surgery.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Care</p>
+      <h1>From a first visit to surgery.</h1>
+      <p class="lead">Everyday foot problems and complex reconstruction, treated by the same doctor.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      {blocks.map((b) => (
+        <article class="care-block" id={b.id}>
+          <figure>
+            <img src={b.img} alt="" loading="lazy" style={`object-position:${b.pos}`} />
+            <p class="photo-note">Illustrative photo</p>
+          </figure>
+          <div>
+            <p class="eyebrow">{b.eyebrow}</p>
+            <h2>{b.title}</h2>
+            <p>{b.text}</p>
+            <ul>{b.items.map((i) => <li set:html={i.startsWith('[') ? `<span class="placeholder">${i}</span>` : i} />)}</ul>
+          </div>
+        </article>
+      ))}
+      <p class="note" style="text-align:center">Not sure where your problem fits? <a href="/contact/">Get in touch</a> and we’ll help.</p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Ready to be seen?</h2>
+        <p>Request a visit and we’ll call you back within one business day.</p>
+      </div>
+      <div class="actions"><a class="button" href="/contact/">Request a visit</a></div>
+    </div>
+  </section>
+</Base>

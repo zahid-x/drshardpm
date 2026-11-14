@@ -1,58 +1,45 @@
-# Dr. Shar's Foot & Ankle — project rules
+# drshardpm.com: project rules
 
-Website for Dr. Shar's Foot & Ankle, a concierge membership podiatry practice in
-New York run by Dr. Sharaara Rahman, DPM. Static site: one `index.html` with
-inline CSS and JS, plus an `img/` folder. Published with GitHub Pages at
-https://zahid-x.github.io/drshardpm/ from the `main` branch.
+Website for Dr. Shar's Foot & Ankle: Dr. Sharaara Rahman, DPM, a podiatrist and foot & ankle surgeon in Glen Head, New York. The site markets her profile, her expertise, her care, and her membership practice. Membership is one important section, not the whole site.
 
-## Design system
+The full brand rules and decisions live in the claude.ai Project "Dr Shars" (`claude/00-decisions.md`, `brand/brand-guide.md`, `website/brief.md`). If this file and the Project disagree, the Project's decisions log wins. Flag the conflict.
 
-- **Palette:** linen `#F7F3EE`, paper `#FBF9F5`, sand `#ECE3D4`, navy `#12223F`,
-  gold `#B8935A` / deep gold `#84622E` / light gold `#C9A46B`, slate `#5E6270`,
-  lines `#E2D8C6`. Nothing outside this palette.
-- **Fonts:** Cormorant Garamond (headings), Jost (body), Cinzel (small caps
-  wordmarks like FOOT & ANKLE).
-- **Spacing:** use this scale only: 8, 16, 24, 40, 64, 96px. Sections are 96px
-  apart on desktop, 40px on phones.
-- **Type:** five sizes only (display, heading, subhead, body, small). Nothing
-  under 13px. Every tap target at least 44px.
-- **Breakpoints:** tablet at 1024px or less, phone at 700px or less. All phone
-  rules live in ONE media query block. Don't add overrides on top of
-  overrides; edit the existing rule.
-- **Photos:** each photo has its own crop and focal point per device. Never
-  crop through a face. On phones, Conditions and How to join show no photo.
+## Stack
+- Astro static site. `npm install`, `npm run dev`, `npm run build` (output in `dist/`).
+- Pages in `src/pages/`, shared header and footer in `src/components/`, one stylesheet in `src/styles/global.css`.
+- Practice facts (phone, email, address, hours, nav) live in `src/data/site.js`. Change them there, nowhere else.
+- Planned hosting: Vercel, with drshardpm.com's DNS at Namecheap. The old single-page site is in the `legacy` branch, and `main` still serves it on GitHub Pages until this branch replaces it.
+
+## Design: Artisan
+- Immersive full-width photography, warm paper (#F6F1EB), ink (#332B24), terracotta panels (#AD512A), action color #A34820, rules #D7CEC3.
+- EB Garamond for headings (italic in heroes), system sans-serif for labels and body.
+- Restrained navigation, an unhurried editorial rhythm. It should look clearly artistic and upscale. Never let it drift into a generic clinic template.
+- Avoid: decorative gradients, rounded feature-card grids, unnecessary motion, generic icons, piles of badges, vague marketing language.
+- Logo: `public/brand/logo-white.png` (over photos) and `logo-ink.png` (on paper), both cropped so there's **no tagline**. A new logo is being explored, so keep logo use in `Header.astro` and `Footer.astro` only.
+- **No tagline** anywhere for now.
+
+## Layout rules
+- Breakpoints: tablet ≤ 1024px, phone ≤ 700px, one media block each at the end of `global.css`. Edit the existing rule instead of stacking overrides.
+- Nothing under 13px. Every tap target at least 44px.
+- Phones get a fixed bottom bar (Request a visit / Call) and a full-screen menu.
 
 ## Content rules
-
-- Section names, used identically in nav, menu, labels and footer:
-  **Membership, Conditions, About Dr. Shar, How to join, FAQ, Contact.**
-- The "Request an introduction" button appears only in the header, the hero
-  and the phone bottom bar. Elsewhere use a text link to `#contact`.
-- Never invent copy in Dr. Shar's voice, testimonials, credentials or claims.
-  Use only approved text or a clearly marked placeholder like
-  `[One line in Dr. Shar's words]`.
-- Every AI-generated image keeps its "AI-generated image · replace before
-  launch" label until replaced with real photography.
-- Required disclaimers stay word for word: membership is not health
-  insurance; services by Sharaara Rahman Podiatry P.C.; in an emergency
-  call 911.
+- Write like a person: plain, warm, specific. Avoid: elevated, seamless, personalized, exclusive, on call, unlimited, covers everything, guaranteed results.
+- Say "limited enrollment," never a member number. Never promise after-hours or 24/7 access to Private members; only Black has it.
+- Never invent credentials, bio details, services, outcomes, testimonials or copy in Dr. Shar's voice. Use a visible placeholder: `<span class="placeholder">[What's needed]</span>`.
+- Stock photos keep an "Illustrative photo" note until they're replaced with real photography.
+- Required disclaimers stay word for word (footer): membership is not health insurance; services by Sharaara Rahman Podiatry P.C.; in an emergency call 911.
+- The request form collects contact details only, with **no medical details**, until a HIPAA-ready form service with a signed BAA is connected. Right now it opens the visitor's email app.
 
 ## Before every push
+- `npm run build` passes.
+- Look at every changed page at 1440, 768, 390 and 320px wide. No horizontal scroll.
 
-- Check no horizontal scroll at 320, 375, 393, 430, 768 and 1440px wide.
-- Check the phone bottom bar sits directly under the footer with no gap.
-- Preview the page on desktop and phone widths and look at it.
-
-## Working with the owner
-
-When asked for changes, show what changed and preview it before pushing.
-
-## Still pending (placeholders on the live site)
-
-- Hero line in Dr. Shar's words; first-person About paragraph
-- Office address and hours
-- Official one-color logo files from each institution
-- Real photography to replace AI-generated images
-- Contact form sends nothing yet; needs a form service before launch
-- Shoe brand logos in the running photo need retouching before launch
-- FAQ answers need Dr. Shar's sign-off
+## Still to confirm (placeholders on the site)
+- Credentials on the About page (carried over from the practice deck)
+- Hero quote and an approach paragraph in Dr. Shar's words
+- Office street address, hours, parking, insurance and payment policy
+- Full list of conditions and procedures, and hospital and surgical affiliations
+- Real portrait and practice photography
+- Membership prices (hidden for now: "Fees discussed at your consultation")
+- A form service to replace the email fallback

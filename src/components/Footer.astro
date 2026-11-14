@@ -1,0 +1,31 @@
+---
+import { nav, site, photoCredits } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/brand/logo-ink.png" alt={site.name} width="640" height="359" />
+      <p>Podiatry and foot &amp; ankle surgery<br />{site.city}</p>
+    </div>
+    <div>
+      <h2>Practice</h2>
+      <ul>{nav.filter((n) => n.href !== '/contact/').map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href="/contact/">Request a visit</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="disclaimer">
+    Membership is not health insurance. Surgery, scans, tests, therapy, additional orthotics and outside care are billed separately or through insurance. Services are provided by Sharaara Rahman Podiatry P.C. In an emergency, call 911 or go to the nearest ER.
+  </p>
+  <p class="credits">
+    © {year} {site.name}. Photographs are illustrative stock images from Pexels and do not show Dr. Shar, her office or her patients. Photography:{' '}
+    {photoCredits.map(([name, url], i) => <><a href={url} rel="noopener">{name}</a>{i < photoCredits.length - 1 ? ', ' : '.'}</>)}
+  </p>
+</footer>

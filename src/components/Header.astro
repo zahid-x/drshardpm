@@ -1,0 +1,49 @@
+---
+import { nav, site } from '../data/site.js';
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href) => path === href || path === href.replace(/\/$/, '');
+---
+<header class:list={['site-header', { overlay }]}>
+  <div class="masthead">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <a class="masthead-phone" href={site.phoneHref}>{site.phone}</a>
+    <a class="logo" href="/" aria-label={`${site.name}, home`}>
+      <img src={overlay ? '/brand/logo-white.png' : '/brand/logo-ink.png'} alt="" width="640" height="359" />
+    </a>
+    <a class="masthead-cta" href="/contact/">Request a visit</a>
+  </div>
+  <nav class="primary-nav" aria-label="Main">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</header>
+
+<div class="site-menu" id="site-menu" hidden>
+  <button class="menu-close" type="button">Close</button>
+  <nav aria-label="Menu">
+    <a href="/">Home</a>
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <div class="site-menu-foot">
+    <a class="button" href="/contact/">Request a visit</a>
+    <a href={site.phoneHref}>{site.phone}</a>
+  </div>
+</div>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('site-menu');
+  const label = toggle?.querySelector('.menu-label');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+  };
+  toggle?.addEventListener('click', () => { setOpen(true); menu.querySelector('.menu-close').focus(); });
+  menu?.querySelector('.menu-close').addEventListener('click', () => { setOpen(false); toggle.focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+</script>

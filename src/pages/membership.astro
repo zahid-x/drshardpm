@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+
+const faq = [
+  ['Is membership health insurance?', 'No. Membership does not replace your health insurance. Your plan is still used for scans, tests and referrals to other specialists. Surgery, therapy, additional orthotics and outside care are billed separately or through insurance.'],
+  ['Do I need a referral?', 'No. Membership is by referral or inquiry. You can call or email us yourself, or ask your doctor or financial advisor to introduce you.'],
+  ['How quickly can I be seen?', 'Members get same-day or next-day visits when available, and can message Dr. Shar directly. Black members also have after-hours and weekend access.'],
+  ['Does Dr. Shar perform surgery?', 'Yes. She is a foot and ankle surgeon. When surgery is the right answer, members have the same surgeon from the first exam through recovery, with 90 days of check-ins afterward.'],
+  ['What is the Mobility Exam?', 'A yearly check of how you walk, your strength, balance and shoes, with a written plan and custom-made orthotics tailored to how you move.'],
+  ['Can my family join?', 'Yes. Family members can join at a lower rate.'],
+  ['Do I have to be a member to see Dr. Shar?', '[To confirm: non-member visits and insurance policy]'],
+];
+---
+<Base title="Membership" description="Membership with Dr. Shar: direct messaging, longer visits, a yearly Mobility Exam and one surgeon from first exam to recovery. Limited enrollment.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Membership</p>
+      <h1>Same medicine, more access.</h1>
+      <p class="lead">Private medicine isn’t about more appointments. It’s about the doctor you trust being easy to reach. Enrollment is limited.</p>
+    </div>
+  </section>
+
+  <div class="page-photo">
+    <img src="/img/xray.jpg" alt="" style="object-position:50% 40%" />
+    <p class="photo-note">Illustrative photo</p>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Fewer barriers between you and your doctor</h2></div>
+      <div class="compare">
+        <div>
+          <h3>Instead of</h3>
+          <ul>
+            <li>Calling the office and waiting</li>
+            <li>Short, hurried visits</li>
+            <li>Starting over with someone new</li>
+          </ul>
+        </div>
+        <div class="to">
+          <h3>With membership</h3>
+          <ul>
+            <li>Message Dr. Shar directly, even with a photo</li>
+            <li>Visits long enough to ask every question</li>
+            <li>A doctor who already knows your history</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Two levels</h2>
+        <p>Both with Dr. Shar at every visit.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <h3>Private</h3>
+          <p class="for">For people who want a surgeon who knows them.</p>
+          <p class="fee">Fees discussed at your consultation</p>
+          <ul>
+            <li>Direct messaging with Dr. Shar</li>
+            <li>45- to 60-minute visits, in the office or by video</li>
+            <li>Same-day or next-day visits, when available</li>
+            <li>A yearly Mobility Exam, written plan and one pair of custom orthotics</li>
+            <li>Second opinions, and help arranging scans, PT, specialists and surgery</li>
+            <li>If you need surgery, check-ins through the first 90 days of recovery</li>
+          </ul>
+        </article>
+        <article class="tier black">
+          <h3>Black</h3>
+          <p class="for">Everything in Private, plus extended access.</p>
+          <p class="fee">Fees discussed at your consultation</p>
+          <ul>
+            <li>After-hours and weekend access</li>
+            <li>An additional pair of custom orthotics</li>
+            <li>Detailed walking and running analysis</li>
+            <li>Your own concierge, and help arranging care anywhere in the US</li>
+            <li>Visits at home, a hotel or your office when medically appropriate</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="text-align:center;margin-top:24px">Black is reserved for a small number of individuals and families. Family members can join at a lower rate.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>How to join</h2></div>
+      <ol class="steps" style="padding:0;list-style:none">
+        <li><h3>Get in touch</h3><p>Call or email us, or ask your doctor or financial advisor to introduce you.</p></li>
+        <li><h3>Meet Dr. Shar</h3><p>A consultation to talk through what you need and make sure membership is a good fit.</p></li>
+        <li><h3>Get started</h3><p>Sign your yearly agreement and book your first Mobility Exam.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions people ask first</h2>
+        <p>If yours isn’t here, call or email and we’ll answer it.</p>
+      </div>
+      <div class="faq">
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p set:html={a.startsWith('[') ? `<span class="placeholder">${a}</span>` : a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Interested in membership?</h2>
+        <p>Start with a short call. There’s no commitment.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="/contact/?topic=membership">Ask about membership</a>
+        <a class="text-link" href={site.phoneHref}>{site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

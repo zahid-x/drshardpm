@@ -1,3 +1,11 @@
-# Dr. Shar’s Foot & Ankle
+# drshardpm.com
 
-Static website. Open `index.html` or serve the folder. Images in `img/` labeled “AI-generated” are placeholders to replace before launch.
+Website for Dr. Shar's Foot & Ankle (Artisan design), built with Astro.
+
+```
+npm install
+npm run dev     # local preview
+npm run build   # static site in dist/
+```
+
+See CLAUDE.md for design and content rules. The previous site is in the `legacy` branch.

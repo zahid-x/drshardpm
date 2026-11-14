@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Request a visit" description="Request a visit or ask about membership with Dr. Sharaara Rahman, podiatrist and foot & ankle surgeon in Glen Head, New York.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Request a visit.</h1>
+      <p class="lead">Leave your details and we’ll call you back within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap contact-grid">
+      <!-- No form service is connected yet. Until one is (HIPAA-ready, with a signed BAA),
+           submitting opens the visitor's email app with the details filled in. -->
+      <form class="form" id="request-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="row">
+          <div class="field">
+            <label for="f-topic">What’s this about?</label>
+            <select id="f-topic" name="topic">
+              <option value="A visit">A visit</option>
+              <option value="Membership">Membership</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-time">Best time to call</label>
+            <select id="f-time" name="time">
+              <option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-source">How did you hear about Dr. Shar?</label>
+          <select id="f-source" name="source">
+            <option value="">Choose one</option>
+            <option>My doctor</option><option>A friend or family member</option><option>My financial advisor</option><option>Search</option><option>Other</option>
+          </select>
+        </div>
+        <p class="privacy">Please don’t include medical details here. We’ll talk them through when we call.</p>
+        <div><button class="button" type="submit">Send request</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="contact-card">
+        <h2>Prefer to call?</h2>
+        <dl>
+          <dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd>
+          <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>Office</dt><dd><span class="placeholder">{site.address}</span><br />{site.city}</dd>
+          <dt>Hours</dt><dd><span class="placeholder">{site.hours}</span></dd>
+        </dl>
+        <p class="note" style="margin-top:24px">In an emergency, call 911 or go to the nearest ER.</p>
+      </aside>
+    </div>
+  </section>
+
+  <script define:vars={{ email: site.email }}>
+    const form = document.getElementById('request-form');
+    const status = form.querySelector('.form-status');
+    const params = new URLSearchParams(location.search);
+    if (params.get('topic') === 'membership') form.topic.value = 'Membership';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (!d.name || (!d.phone && !d.email)) {
+        status.textContent = 'Please add your name and a phone number or email so we can reach you.';
+        return;
+      }
+      const body = [`Name: ${d.name}`, `Phone: ${d.phone || '-'}`, `Email: ${d.email || '-'}`, `About: ${d.topic}`, `Best time: ${d.time}`, `Heard via: ${d.source || '-'}`].join('\n');
+      location.href = `mailto:${email}?subject=${encodeURIComponent('Visit request: ' + d.topic)}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with your request filled in. Send it and we’ll be in touch within one business day.';
+    });
+  </script>
+</Base>

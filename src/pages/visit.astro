@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Your visit" description="Planning a visit to Dr. Shar's Foot & Ankle in Glen Head, New York: location, hours, insurance and what to bring.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Your visit</p>
+      <h1>Before you come in.</h1>
+      <p class="lead">A few practical details to make your first appointment easy.</p>
+    </div>
+  </section>
+
+  <div class="page-photo">
+    <img src="/img/beach.jpg" alt="" style="object-position:50% 62%" />
+    <p class="photo-note">Illustrative photo</p>
+  </div>
+
+  <section class="section">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Where and when</h2>
+        <dl class="facts" style="grid-template-columns:1fr">
+          <div><dt>Office</dt><dd><span class="placeholder">{site.address}</span><br />{site.city}</dd></div>
+          <div><dt>Hours</dt><dd><span class="placeholder">{site.hours}</span></dd></div>
+          <div><dt>Parking</dt><dd><span class="placeholder">[Parking details]</span></dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>What to bring</h2>
+        <ul class="checklist">
+          <li>Photo ID and your insurance card</li>
+          <li>A list of medications you take</li>
+          <li>Any X-rays, MRIs or reports from earlier visits</li>
+          <li>The shoes you wear most, and any inserts or orthotics</li>
+          <li>Your questions. There’s time for all of them.</li>
+        </ul>
+        <h2 style="margin-top:40px">Insurance and payment</h2>
+        <p><span class="placeholder">[Insurance plans accepted and payment policy for non-member visits]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Ready to book?</h2>
+        <p>Request a visit and we’ll call you to find a time.</p>
+      </div>
+      <div class="actions"><a class="button" href="/contact/">Request a visit</a></div>
+    </div>
+  </section>
+</Base>
