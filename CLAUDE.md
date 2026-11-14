@@ -8,6 +8,7 @@ The full brand rules and decisions live in the claude.ai Project "Dr Shars" (`cl
 - Astro static site. `npm install`, `npm run dev`, `npm run build` (output in `dist/`).
 - Pages in `src/pages/`, shared header and footer in `src/components/`, one stylesheet in `src/styles/global.css`.
 - Practice facts (phone, email, address, hours, nav) live in `src/data/site.js`. Change them there, nowhere else.
+- **Preview on GitHub Pages:** https://zahid-x.github.io/drshardpm/artisan/ (not indexed by search engines). To update it: on this branch run `npm run build:pages`, then copy `dist/` into the `artisan/` folder on `main` and push `main`. Never touch the old site files at the root of `main`.
 - Planned hosting: Vercel, with drshardpm.com's DNS at Namecheap. The old single-page site is in the `legacy` branch, and `main` still serves it on GitHub Pages until this branch replaces it.
 
 ## Design: Artisan

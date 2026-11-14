@@ -10,6 +10,9 @@ interface Props {
   overlay?: boolean; // header sits over a full-width photo (home page)
 }
 const { title, description, overlay = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isPreview = base !== '';
+const path = Astro.url.pathname.replace(base, '') || '/';
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 ---
 <!doctype html>
@@ -19,7 +22,8 @@ const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/img/hero-shadow.jpg', Astro.site)} />
